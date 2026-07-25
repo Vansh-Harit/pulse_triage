@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseTriage AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <h1>PulseTriage AI</h1>
+            </div>
+            <p>Autonomous Emergency Routing</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Patient Intake
+                </h2>
+                <form id="triage-form">
+                    <div class="input-group">
+                        <label for="symptoms">Clinical Presentation & Symptoms</label>
+                        <textarea id="symptoms" rows="5" placeholder="e.g., Patient is a 45yo male experiencing severe crushing chest pain, diaphoresis, and shortness of breath..." required></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn">
+                        <div class="spinner"></div>
+                        <span>Run AI Triage Analysis</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="result-card" class="card hidden">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    Triage Diagnosis
+                </h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Triage Category</span>
+                        <span id="res-category" class="value badge">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Urgency Score (1-10)</span>
+                        <span id="res-urgency" class="value">-</span>
+                    </div>
+                    <div class="result-item full-width" id="doctor-container">
+                        <span class="label">Assigned Medical Officer</span>
+                        <span id="res-doctor" class="value text-value">-</span>
+                    </div>
+                </div>
+                <div class="result-item full-width">
+                    <span class="label">Clinical Reasoning</span>
+                    <p id="res-reasoning" class="text-value">-</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
